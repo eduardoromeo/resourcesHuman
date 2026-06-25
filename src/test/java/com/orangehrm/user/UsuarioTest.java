@@ -25,4 +25,32 @@ public class UsuarioTest {
         boolean resultado = usuario.crear();
         assertFalse(resultado);
     }
+
+    @Test
+    public void deberiaCrearUsuarioConContrasenasIguales() {
+        Usuario usuario = new Usuario("jperez","123456","123456");
+        boolean resultado = usuario.crear();
+        assertTrue(resultado);
+    }
+
+    @Test
+    public void noDeberiaPermitirPasswordNullConConfirmPasswordPresente() {
+        Usuario usuario = new Usuario("jperez",null,"123456");
+        boolean resultado = usuario.crear();
+        assertFalse(resultado);
+    }
+
+    @Test
+    public void noDeberiaPermitirConfirmPasswordNullConPasswordPresente() {
+        Usuario usuario = new Usuario("jperez","123456",null);
+        boolean resultado = usuario.crear();
+        assertFalse(resultado);
+    }
+
+    @Test
+    public void noDeberiaPermitirNombreUsuarioNull() {
+        Usuario usuario = new Usuario(null,"123456","123456");
+        boolean resultado = usuario.crear();
+        assertFalse(resultado);
+    }
 }

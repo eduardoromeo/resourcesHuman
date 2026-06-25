@@ -1,0 +1,4 @@
+com/orangehrm/user/repo/InMemoryUserRepository.class
+com/orangehrm/user/repo/UserRepository.class
+com/orangehrm/employee/Empleado.class
+com/orangehrm/user/Usuario.class
